@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modern_template"
+version = "0.0.1"
+description = "A modern Python application template."
+authors = [{ name = "Mostafa Yasin", email = "mostafa.a.yasin@gmail.com" }]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+
+requires-python = ">=3.9"
+keywords = ["template", "python", "modern"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = ["invoke>=2.2.1"]
+
+[tool.hatch.version]
+path = "src/modern_template/__init__.py"
+
+[tool.hatch.envs.default.env-vars]
+PIP_REQUIRE_VIRTUALENV = "true"
+PIP_DISABLE_PIP_VERSION_CHECK = "true"
+
+[tool.hatch.envs.default]
+dependencies = [
+    "ruff",
+    "mypy",
+    "pytest",
+    "pytest-cov",
+    "pre-commit",
+    "sphinx",
+    "myst-parser",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modern_template"]
+
+[dependency-groups]
+dev = ["mypy>=1.18.2", "pre-commit>=4.3.0", "ruff>=0.14.0"]
+docs = ["myst-parser>=3.0.1", "sphinx>=7.4.7"]
+test = ["pytest>=8.4.2", "pytest-cov>=7.0.0"]
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests", "docs"]
+skips = ["B101"]
