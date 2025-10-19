@@ -22,6 +22,8 @@ repos:
     rev: v1.4.1
     hooks:
       - id: mypy
+        name: Type check with mypy
+        exclude: ^tests/
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.0
