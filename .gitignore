@@ -49,3 +49,4 @@ ruff_cache/
 *.log
 *.out
 *.err
+docs/_build/
