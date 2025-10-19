@@ -73,14 +73,19 @@ def clean(ctx: Context, all: bool = False) -> None:
 
 
 @task
-def format(ctx: Context, path: Optional[str] = None) -> None:
+def format(
+    ctx: Context,
+    path: Optional[str] = None,
+    check: Optional[bool] = False,
+) -> None:
     """Run Ruff format on the codebase.
 
     Args:
         path: Optional path to format. If not specified, formats the entire project.
     """
     paths = path if path else f"{SRC_DIR} {TESTS_DIR}"
-    ctx.run(f"ruff format {paths}", pty=sys.platform != "win32")
+    _check: str = "--check" if check else ""
+    ctx.run(f"ruff format {paths} {_check}", pty=sys.platform != "win32")
 
 
 @task
