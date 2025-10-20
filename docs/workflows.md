@@ -68,14 +68,14 @@ This workflow consists of two parallel jobs:
 1. Checks out the repository
 2. Sets up Python 3.13 with pip caching
 3. Installs dependencies using UV and invoke
-4. Runs linting: `ruff check src/ tests/`
-5. Runs format check: `ruff format --check src/ tests/`
+4. Runs linting: `.venv/bin/ruff check src/ tests/`
+5. Runs format check: `.venv/bin/ruff format --check src/ tests/`
 
 **MyPy Job:**
 1. Checks out the repository
 2. Sets up Python 3.13 with pip caching
 3. Installs dependencies using UV and invoke
-4. Runs type checking: `mypy --config-file mypy.ini src/`
+4. Runs type checking: `.venv/bin/mypy --config-file mypy.ini src/`
 
 ---
 
@@ -96,9 +96,11 @@ This workflow consists of two parallel jobs:
 
 ### Key Steps
 1. Checks out the repository
-2. Sets up Python 3.13
+2. Sets up Python 3.13 environment
 3. Installs Bandit security scanner
 4. Performs security analysis: `bandit -c pyproject.toml --recursive .`
+
+**Note**: This workflow uses slightly older action versions (actions/checkout@v3 and actions/setup-python@v4) compared to other workflows.
 
 ### Configuration
 The Bandit configuration is defined in `pyproject.toml`:
@@ -128,7 +130,7 @@ The Bandit configuration is defined in `pyproject.toml`:
 2. Sets up Python 3.13 with pip caching
 3. Installs dependencies using UV and invoke
 4. Installs the package in editable mode
-5. Runs pytest with coverage: `pytest --cov=src --cov-report=xml --cov-report=html --cov-fail-under=80`
+5. Runs pytest with coverage: `.venv/bin/pytest --cov=src --cov-report=xml --cov-report=html --cov-fail-under=80`
 6. Uploads coverage reports (XML and HTML) as artifacts with 7-day retention
 
 ### Coverage Reports
